@@ -60,7 +60,7 @@ export default async function AreaPage({ params }: Props) {
         ]}
       />
 
-      <section className="wrap grid gap-12 pb-20 md:pb-28 lg:grid-cols-12" aria-labelledby="services-h">
+      <section className="wrap grid grid-cols-1 gap-12 pb-20 md:pb-28 lg:grid-cols-12" aria-labelledby="services-h">
         <div className="lg:col-span-5" data-reveal>
           <p className="max-w-[52ch] text-lead text-ink-muted">{area.intro[locale][1]}</p>
         </div>
@@ -78,7 +78,7 @@ export default async function AreaPage({ params }: Props) {
       </section>
 
       <section className="bg-sand" aria-labelledby="process-h">
-        <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12">
+        <div className="wrap grid grid-cols-1 gap-12 py-20 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-4" data-reveal>
             <h2 id="process-h" className="text-m-h2 md:text-h2">{t("process")}</h2>
           </div>
@@ -88,7 +88,7 @@ export default async function AreaPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12" aria-labelledby="faq-h">
+      <section className="wrap grid grid-cols-1 gap-12 py-20 md:py-28 lg:grid-cols-12" aria-labelledby="faq-h">
         <div className="lg:col-span-4" data-reveal>
           <h2 id="faq-h" className="text-m-h2 md:text-h2">{t("faq")}</h2>
         </div>

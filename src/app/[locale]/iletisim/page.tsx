@@ -38,7 +38,7 @@ export default async function ContactPage({ params }: Props) {
           { name: t("title"), url: localizedUrl(locale, "/iletisim") },
         ]}
       />
-      <div className="wrap grid gap-16 pb-24 md:pb-32 lg:grid-cols-12">
+      <div className="wrap grid grid-cols-1 gap-16 pb-24 md:pb-32 lg:grid-cols-12">
         <section aria-labelledby="form-h" className="lg:col-span-7">
           <h2 id="form-h" className="sr-only">{t("form.title")}</h2>
           <ContactForm areas={areas.map((a) => ({ id: a.id, name: a.name[locale] }))} />

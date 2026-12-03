@@ -37,7 +37,7 @@ export default async function FaqPage({ params }: Props) {
           { name: t("title"), url: localizedUrl(locale, "/sss") },
         ]}
       />
-      <div className="wrap grid gap-12 pb-24 md:pb-32 lg:grid-cols-12">
+      <div className="wrap grid grid-cols-1 gap-12 pb-24 md:pb-32 lg:grid-cols-12">
         <nav aria-label={t("title")} className="hidden lg:col-span-3 lg:block">
           <ul className="sticky top-28 space-y-3 text-small">
             {groups.map((g) => (
@@ -49,7 +49,7 @@ export default async function FaqPage({ params }: Props) {
           {groups.map((g) => (
             <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} data-reveal>
               <div className="mb-4 flex items-baseline justify-between gap-6">
-                <h2 id={`${g.id}-h`} className="text-h3">{g.title}</h2>
+                <h2 id={`${g.id}-h`} className="min-w-0 text-h3">{g.title}</h2>
                 {"area" in g && g.area && (
                   <Link href={{ pathname: "/calisma-alanlari/[slug]", params: { slug: g.area.slug[locale] } }} className="link shrink-0 text-small">
                     {g.area.name[locale]} <span aria-hidden className="arrow">→</span>

@@ -57,7 +57,7 @@ export function MobileMenu({
         onClick={() => setOpen((o) => !o)}
         className="relative z-50 -mr-3 flex min-h-11 items-center gap-3 px-3 text-button font-medium"
       >
-        <span>{open ? labels.close : labels.menu}</span>
+        <span className="max-[359px]:sr-only">{open ? labels.close : labels.menu}</span>
         <span aria-hidden className="relative block h-3 w-5">
           <span className={`absolute left-0 h-px w-5 bg-ivory transition-transform duration-300 ease-[var(--ease-out-quint)] ${open ? "top-1.5 rotate-45" : "top-0.5"}`} />
           <span className={`absolute left-0 h-px w-5 bg-ivory transition-transform duration-300 ease-[var(--ease-out-quint)] ${open ? "top-1.5 -rotate-45" : "top-2.5"}`} />

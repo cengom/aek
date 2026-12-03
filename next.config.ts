@@ -36,7 +36,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Giriş görseli Next.js görsel servisi üzerinden sitenin kendi alan adından sunulur.
+    // Kendi fotoğrafınızı public/images/ altına koyarsanız bu satıra gerek kalmaz.
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

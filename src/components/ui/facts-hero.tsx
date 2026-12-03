@@ -7,6 +7,7 @@
  * - "Hareketi azalt" tercihinde rakamlar dönmeden doğrudan gösterilir.
  */
 import * as React from "react";
+import Image from "next/image";
 import { m, useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -87,57 +88,48 @@ export function FactsHero({
     <section ref={ref} className={cn("w-full bg-ink px-4 pb-4 pt-16 md:px-6 md:pb-6 md:pt-24", className)}>
       <div className="mx-auto max-w-[1400px]">
         <div className="max-w-[880px] px-1 md:px-10">
-          <m.h1
-            className="font-serif text-[clamp(40px,5.2vw,76px)] font-light leading-[1.05] tracking-[-0.02em] text-ivory"
-            initial={{ opacity: 0, y: 30 }}
-            animate={on ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 1, ease }}
+          {/* Başlık, metin ve düğmeler sunucuda görünür gelir; giriş hareketi yalnızca CSS ile
+              (.enter, "hareketi azalt" tercihinde kapalı). JS yüklenmeden metin gizli kalmaz, LCP gecikmez. */}
+          <h1
+            className="enter min-w-0 font-serif text-[clamp(40px,5.2vw,76px)] font-light leading-[1.05] tracking-[-0.02em] text-ivory [overflow-wrap:anywhere]"
+            style={{ "--i": 0 } as React.CSSProperties}
           >
             {title}
-          </m.h1>
-          <m.p
-            className="mt-6 max-w-[50ch] text-[17px] leading-relaxed text-ivory/75 md:text-lead"
-            initial={{ opacity: 0, y: 20 }}
-            animate={on ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 1, ease, delay: 0.12 }}
+          </h1>
+          <p
+            className="enter mt-6 max-w-[50ch] text-[17px] leading-relaxed text-ivory/75 md:text-lead"
+            style={{ "--i": 2 } as React.CSSProperties}
           >
             {body}
-          </m.p>
-          <m.div
-            className="mt-9 flex flex-wrap gap-3"
-            initial={{ opacity: 0 }}
-            animate={on ? { opacity: 1 } : undefined}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
+          </p>
+          <div className="enter mt-9 flex flex-wrap gap-3" style={{ "--i": 4 } as React.CSSProperties}>
             {primary && (
-              <a href={primary.href} className="btn rounded-full bg-gold px-6 text-ink hover:bg-[#d4b062]">
+              <a href={primary.href} className="btn btn-gold whitespace-nowrap px-6">
                 {primary.label}
               </a>
             )}
             {secondary && (
-              <a href={secondary.href} className="btn rounded-full border border-ivory/25 px-6 text-ivory hover:border-ivory/60">
+              <a href={secondary.href} className="btn btn-ghost-dark whitespace-nowrap px-6">
                 {secondary.label}
               </a>
             )}
-          </m.div>
+          </div>
         </div>
 
-        <m.div
-          className="relative mt-14 overflow-hidden rounded-[12px] bg-[#2a2d34] md:mt-20"
-          initial={{ opacity: 0, y: 60 }}
-          animate={on ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 1.1, ease, delay: 0.2 }}
+        <div
+          className="enter relative mt-14 overflow-hidden rounded-[12px] bg-slate md:mt-20"
+          style={{ "--i": 3 } as React.CSSProperties}
         >
-          <m.img
-            src={image}
-            alt={imageAlt}
-            fetchPriority="high"
-            decoding="async"
-            className="aspect-[4/5] w-full object-cover md:aspect-[16/8]"
-            initial={{ scale: 1.12 }}
-            animate={on ? { scale: 1 } : undefined}
+          {/* next/image: görsel sitenin kendi alan adından, cihaza uygun boyutta ve AVIF/WebP olarak sunulur.
+              Ziyaretçinin tarayıcısı üçüncü taraf (görsel sağlayıcısı) sunucusuna bağlanmaz. */}
+          <m.div
+            className="relative aspect-[4/5] w-full md:aspect-[16/8]"
+            initial={reduce ? false : { scale: 1.06 }}
+            animate={{ scale: 1 }}
             transition={{ duration: 1.8, ease }}
-          />
+          >
+            <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 1400px) 1400px, 100vw" className="object-cover" />
+          </m.div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent md:bg-gradient-to-l md:from-ink/40" />
 
           <m.div
@@ -161,7 +153,7 @@ export function FactsHero({
                     transition={{ duration: 0.6, ease, delay: 0.95 + i * 0.07 }}
                   >
                     <span className="text-ink-muted">{f.label}</span>
-                    <span className={cn("text-right text-ink", f.highlight && "rounded-[4px] bg-honey-soft px-1.5 py-0.5 text-[#6b4e10]")}>
+                    <span className={cn("text-right text-ink", f.highlight && "rounded-[4px] bg-honey-soft px-1.5 py-0.5 text-bronze-deep")}>
                       {f.roll && !reduce ? <Rolling text={f.value} delay={1.1 + i * 0.07} on={on} /> : f.value}
                     </span>
                   </m.li>
@@ -169,7 +161,7 @@ export function FactsHero({
               </ul>
             </div>
           </m.div>
-        </m.div>
+        </div>
       </div>
     </section>
   );

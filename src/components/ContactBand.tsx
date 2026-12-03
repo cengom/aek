@@ -10,7 +10,7 @@ export async function ContactBand({ title, text }: { title?: string; text?: stri
   const cta = await getTranslations("cta");
   return (
     <section aria-labelledby="contact-band" className="bg-ink text-ivory">
-      <div className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12" data-reveal>
+      <div className="wrap grid grid-cols-1 gap-12 py-20 md:py-28 lg:grid-cols-12" data-reveal>
         <div className="lg:col-span-7">
           <p className="text-eyebrow font-medium uppercase tracking-[0.12em] text-gold">{h("contactEyebrow")}</p>
           <h2 id="contact-band" className="mt-4 max-w-[20ch] text-m-h2 md:text-h2">{title ?? h("contactTitle")}</h2>

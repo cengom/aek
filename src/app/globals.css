@@ -12,6 +12,10 @@
   --color-gold: #c9a24b;
   --color-honey-soft: #ebddb4;
   --color-bronze: #8a6516;
+  --color-bronze-deep: #6b4e10;
+  --color-gold-hover: #d4b062;
+  --color-ink-hover: #2c303a;
+  --color-slate: #2a2d34;
   --color-error: #a23b2a;
 
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
@@ -55,6 +59,8 @@
 }
 
 @layer base {
+  /* Dar ekranlarda yatay kaydırmayı engelle (clip, sticky başlığı bozmaz; hidden bozar) */
+  html, body { overflow-x: clip; }
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -107,10 +113,13 @@
   .btn-primary { background: var(--color-ink); color: var(--color-ivory); }
   .btn-gold { background: var(--color-gold); color: var(--color-ink); }
   .btn-outline { border: 1px solid var(--color-line-strong); color: var(--color-ink); }
+  /* Koyu zemin üzerinde ikincil düğme (giriş bölümü) */
+  .btn-ghost-dark { border: 1px solid color-mix(in srgb, var(--color-ivory) 25%, transparent); color: var(--color-ivory); }
   @media (hover: hover) and (pointer: fine) {
-    .btn-primary:hover { background: #2c303a; }
-    .btn-gold:hover { background: #d4b062; }
+    .btn-primary:hover { background: var(--color-ink-hover); }
+    .btn-gold:hover { background: var(--color-gold-hover); }
     .btn-outline:hover { border-color: var(--color-ink); }
+    .btn-ghost-dark:hover { border-color: color-mix(in srgb, var(--color-ivory) 60%, transparent); }
   }
 
   /* Altı çizili link: çizgi soldan sağa çizilir */
@@ -130,7 +139,7 @@
     a:hover > .arrow, a:hover .arrow { transform: translateX(4px); }
   }
 
-  .prose-legal { font-size: 1.0625rem; line-height: 1.75; color: #2b2f37; }
+  .prose-legal { font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink); }
   .prose-legal > * + * { margin-top: 1.25em; }
   .prose-legal h2 { font-size: 1.875rem; line-height: 1.25; margin-top: 2.2em; color: var(--color-ink); }
   .prose-legal h3 { font-size: 1.375rem; line-height: 1.35; margin-top: 1.8em; color: var(--color-ink); }
@@ -162,4 +171,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .article-in { animation: enter 360ms var(--ease-out-quint) both; }
+}
+
+/* Yazdırma: kaydırma animasyonu bekleyen içerik görünür olsun, sabit çubuklar basılmasın */
+@media print {
+  [data-reveal].pre, .enter { opacity: 1 !important; transform: none !important; animation: none !important; }
+  [data-print-hidden] { display: none !important; }
+  body { padding-bottom: 0 !important; }
 }
