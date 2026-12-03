@@ -69,7 +69,7 @@ export default async function AboutPage({ params }: Props) {
           { name: t("title"), url: localizedUrl(locale, "/hakkimda") },
         ]}
       />
-      <section className="wrap grid gap-14 pb-24 md:pb-32 lg:grid-cols-12">
+      <section className="wrap grid grid-cols-1 gap-14 pb-24 md:pb-32 lg:grid-cols-12">
         <div className="lg:col-span-5" data-reveal>
           <Portrait className="max-w-[440px]" />
         </div>

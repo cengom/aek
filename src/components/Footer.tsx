@@ -12,7 +12,7 @@ export async function Footer() {
   const c = await getTranslations("contact");
   return (
     <footer className="bg-ink text-ivory">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
+      <div className="wrap grid grid-cols-1 gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
           <p className="font-serif text-h3 font-light">Av. {site.lawyerName}</p>
           <p className="mt-3 text-small text-ivory/75">{t("registered", { bar: site.bar[locale], number: site.barNumber })}</p>

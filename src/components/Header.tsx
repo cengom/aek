@@ -54,7 +54,7 @@ export async function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Link href="/iletisim" className="btn min-h-11 whitespace-nowrap rounded-full bg-gold px-5 text-ink hover:bg-[#d4b062]">
+          <Link href="/iletisim" className="btn btn-gold min-h-11 whitespace-nowrap px-5">
             {t("appointment")}
           </Link>
         </div>

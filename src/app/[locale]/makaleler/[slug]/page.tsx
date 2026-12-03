@@ -62,7 +62,7 @@ export default async function ArticlePage({ params }: Props) {
           { name: a.title, url },
         ]}
       />
-      <div className="wrap grid gap-12 pb-20 md:pb-28 lg:grid-cols-12">
+      <div className="wrap grid grid-cols-1 gap-12 pb-20 md:pb-28 lg:grid-cols-12">
         <aside className="lg:col-span-3">
           <div className="lg:sticky lg:top-28">
             <p className="text-small text-ink-muted">
